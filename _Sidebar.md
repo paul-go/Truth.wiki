@@ -1,6 +1,4 @@
-
-
-* [Manifesto](Manifesto.md)
-* [Walk-Through](Walk-Through.md)
-* [Language Rules](Language-Rules.md)
-* [Nomenclature](Nomenclature.md)
+* [Manifesto](Manifesto)
+* [Language Walk Through](Language-Walk-Through)
+* [Language Rules](Language-Rules)
+* [Nomenclature](Nomenclature)

@@ -1,7 +1,3 @@
-# Language Rules
-
-
-
 ## Plurals
 
 
