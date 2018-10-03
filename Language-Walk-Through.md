@@ -1,4 +1,4 @@
-# Truth Language Walkthrough
+# Language Walk Through
 
 This document describes . It avoids specifics that may only be relevant to compiler implementors.
 
