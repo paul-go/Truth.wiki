@@ -1,5 +1,3 @@
-
-
 # Truth Language Walkthrough
 
 This document describes . It avoids specifics that may only be relevant to compiler implementors.
@@ -41,8 +39,6 @@ Employee
 Developer : Employee
 	Manager : Employee
 ```
-
-*(Note to comrades of the significant whitespace militia: braces are an alternate syntax.)*
 
 In English, this roughly translates to: *Employee is a known type. A Developer is an Employee. A Developer has a Manager, who is also an Employee*.
 

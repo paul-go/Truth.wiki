@@ -120,7 +120,7 @@ Colons inside regular expressions must be escaped, otherwise, this colon will be
 /regular\:expression/ : Thing
 ```
 
-More formally, the actual parsing rule is that the *first non-escaped colon character acts as the statement separator*.
+More formally, the actual parsing rule is that the *first non-escaped colon character acts as the fact separator*.
 
 
 
