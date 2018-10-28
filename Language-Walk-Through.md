@@ -32,7 +32,7 @@ Developer : Employee
 
 Which would be read in English something like: *A Developer is an Employee*.
 
-Establishing a *has-a* relation occurs with another Fac nested inside, expressed via indentation. Here's the full file so far:
+Establishing a *has-a* relation occurs with another Fact nested inside, expressed via indentation. Here's the full file so far:
 
 ```
 Employee
@@ -252,7 +252,7 @@ Copper : ScrewMaterial
 
 This creates a type hierarchy that looks like the following:
 
-<img src="../Images/UnionDiagram.svg">
+<img src="Images/UnionDiagram.svg">
 
 
 
@@ -531,6 +531,10 @@ FurryFriends : Rabbit..., Pet...
 
 There exists the distinction between the elements *in* an array (typically accessed via the `array[n]` syntax in many programming languages), and members present *on* the array itself (such as the `array.length` property found on JavaScript arrays). 
 
+
+
+Here is me typing 
+
 Truth also has a notion of "Types attached to plurals themselves". These types can be added to an array by moving the ellipsis operator to the has-a side of the term. We call this an *On-Plural* type, as opposed to an (*In-Plural* type). Consider the following code:
 
 ```
@@ -577,6 +581,11 @@ Person
 	BestFriend : ...Friends
 ```
 
-This essentially translates to: *Person has Friends and a BestFriend. It's Friends is a set of things that are, or are subtypes of, Person. It's BestFriend is a singular thing that is, or is a subtype of, whatever Friend is.*
+This essentially translates to: *Person has Friends and a BestFriend. Its Friends is a set of things that are, or are subtypes of, Person. It's BestFriend is a singular thing that is, or is a subtype of, whatever Friend is.*
 
 *(The above example should make logical sense with some thought. If a person is only able to be friends with Pirates, which is a subtype of Person, it stands to reason that their best friend is also, at the very least, a Pirate.)*
+
+
+
+
+

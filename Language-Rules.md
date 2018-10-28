@@ -286,7 +286,7 @@ ClassAB : ClassA, ClassB
 
 ```
 
-From the example, if `Value` defined in both `ClassA` and `ClassB` were do have the same type, the result is still a union:
+From the example, if `Value` defined in both `ClassA` and `ClassB` were to have the same type, the result is still a union:
 
 ```
 A
@@ -375,7 +375,7 @@ In addition to local paths, truth files can reference other files which may be l
 //www.domain.org/External.truth
 
 Animal
-Rabbit, Animal
+Rabbit : Animal
 ```
 
 
@@ -388,16 +388,12 @@ While it is possible to import Truth code contained in other files, doing so can
 // -- File1.truth --
 
 File2.truth
-
-A : B
 ```
 
 ```
 // -- File2.truth --
 
 File1.truth
-
-C : D
 ```
 
 (Diamond inclusion patterns are still permissible.)
@@ -417,8 +413,6 @@ The comment token in Truth is actually two forward slashes followed by a whitesp
 
 
 ### Valid Type Names 
-
-Type names can be composed of virtually 
 
 Truth imposes very few restrictions on type names. The only character that cannot exist within a type name is the comma (`,`). However, commas can still be matched within a regular expression if the comma is escaped. For example:
 
