@@ -1,9 +1,5 @@
 # Language Walk Through
 
-This document describes . It avoids specifics that may only be relevant to compiler implementors.
-
-
-
 ## Genesis
 
 In the beginning, *Truth* is formless and empty. There exists absolutely nothing–no strings, no numbers, no built-in framework. It is up to you to define the truths that exist in your domain. In order to add something to your domain, just write it out:
