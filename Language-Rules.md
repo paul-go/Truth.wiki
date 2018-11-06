@@ -229,7 +229,7 @@ Instead of climbing up the scope chain looking for the `Pool` identifier, findin
 
 ### Unspecified Types Aren't Recognizable Bases
 
-Truth has the concept of Unspecified Types, which are Types that exist within a scope implicitly. For example:
+Truth has the concept of *Unspecified Types*, which are types that exist within a scope implicitly. For example:
 
 ```
 Number
@@ -242,7 +242,7 @@ Rabbit : Animal
 	// but it's in the "Unspecified" state.
 ```
 
-These Unspecified Types don't affect type resolution for example:
+These Unspecified Types don't affect type resolution. For example:
 
 ```
 Number
