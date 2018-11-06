@@ -190,7 +190,7 @@ Regular expressions are special in that they **don't create new types**. They on
 
 ### Polymorphic Type Resolution
 
-The Truth core only has a very loose notion of encapsulation. When an external Truth file is imported into a document, theoretically all the terms defined in the external file become available to the importing document (subject to the scoping rules). If Truth were to simply copy the standard scoping rules from languages such as JavaScript, this could cause undesirable redeclaration of types, essentially rendering some of the imported statements inaccessible. Take for example, the following Truth file that declares information about hotels:
+The Truth core only has a very loose notion of encapsulation. When an external Truth file is imported into a document, theoretically all the terms defined in the external file become available to the importing document (subject to the scoping rules). If Truth were to simply copy the standard scoping rules from languages such as JavaScript, this could cause undesirable redeclaration of types, essentially rendering some of the imported types inaccessible. Take for example, the following Truth file that declares information about hotels:
 
 ```
 // -- Hotel.truth --
