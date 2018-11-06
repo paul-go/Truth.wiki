@@ -14,13 +14,13 @@ We've now just added the type *Employee* to our domain. Still following along? :
 
 ## A Powerful Language With Just 1 Operator
 
-The atomic unit in Truth is the *Fact*. A Fact takes the following form:
+The atomic unit in Truth is the *Statement*. A statement takes the following form:
 
 ```
 [Has a] : [Is a]
 ```
 
-Both sides of a Fact are optional. This is why a file containing only the text *Employee* is a valid Fact: It establishes that our domain *has an Employee*. We can use the colon syntax to build upon this and establish an *is a* relation:
+Both sides of a statement are optional. This is why a file containing only the text *Employee* is a valid statement: It establishes that our domain *has an Employee*. We can use the colon syntax to build upon this and establish an *is a* relation:
 
 ```
 Developer : Employee
@@ -28,7 +28,7 @@ Developer : Employee
 
 Which would be read in English something like: *A Developer is an Employee*.
 
-Establishing a *has-a* relation occurs with another Fact nested inside, expressed via indentation. Here's the full file so far:
+Establishing a *has-a* relation occurs with another statement nested inside, expressed via indentation. Here's the full file so far:
 
 ```
 Employee
@@ -84,7 +84,7 @@ Email : String
 Currency : Number
 ```
 
-Truth supports regular expression literals using the familiar `/regex/` syntax from JavaScript, Perl, and others. Regular Expressions match on the *is-a* side of a Fact. This feature can be used to define your own well-typed language literals:
+Truth supports regular expression literals using the familiar `/regex/` syntax from JavaScript, Perl, and others. Regular Expressions match on the *is-a* side of a statement. This feature can be used to define your own well-typed language literals:
 
 ```
 /".*?"/ : String
@@ -133,7 +133,7 @@ You can define your own language literals for anything you can validate with a r
 
 ## Anonymous Types
 
-In order to act as an adequate replacement for JSON, there must be a way to declare the existence of a Type, without having to assign it an explicit name. And so the left side (which we call the *has-a side*) of a Fact is optional. When the has-a side of a Fact is omitted, it creates what we call an *Anonymous Type*. Building upon the employee example from above, if we were to store all the employees in a file, you wouldn't want to name every single employee record. And so a file may look like this:
+In order to act as an adequate replacement for JSON, there must be a way to declare the existence of a Type, without having to assign it an explicit name. And so the left side (which we call the *has-a side*) of a statement is optional. When the has-a side of a statement is omitted, it creates what we call an *Anonymous Type*. Building upon the employee example from above, if we were to store all the employees in a file, you wouldn't want to name every single employee record. And so a file may look like this:
 
 ```
 : Employee
@@ -171,7 +171,7 @@ Because Anonymous Types don't have a name, other types have no way to inherit fr
 
 ## Type Inference
 
-In many cases, Truth can also perform [type inference](https://en.wikipedia.org/wiki/Type_inference). If the right side of a Fact (which we called *is-a side*) is omitted, the following type inference rules are applied:
+In many cases, Truth can also perform [type inference](https://en.wikipedia.org/wiki/Type_inference). If the right side of a statement (which we called *is-a side*) is omitted, the following type inference rules are applied:
 
 If the type is being overridden from a super type, it's assigned the type as defined by the super type. For example:
 
@@ -197,7 +197,7 @@ Class : Type
 
 ## Fresh Types
 
-When the is-a side of a Fact is omitted, and the above type inference strategy fails, the Fact creates in what we call a *Fresh Type*. Fresh types do not gain anything from any ancestor. The top-most Fact in a Truth file is usually a fresh type.
+When the is-a side of a statement is omitted, and the above type inference strategy fails, the statement creates in what we call a *Fresh Type*. Fresh types do not gain anything from any ancestor. The top-most statement in a Truth file is usually a fresh type.
 
 ```
 // Type is fresh
@@ -232,7 +232,7 @@ Steel : BoltMaterial, ScrewMaterial
 Copper : ScrewMaterial
 ```
 
-Commas are the English-equivalent of the word "and". They can used on both the has-a, and is-a side of a Fact. This allows you to encode your facts in syntax loosely reminiscent of CSS selectors. For example the above could be rewritten as:
+Commas are the English-equivalent of the word "and". They can used on both the has-a, and is-a side of a statement. This allows you to encode your statements in a syntax loosely reminiscent of CSS selectors. For example the above could be rewritten as:
 
 ```
 Material
@@ -254,7 +254,7 @@ This creates a type hierarchy that looks like the following:
 
 ## Fragmented Types
 
-The instantiation of a type can be fragmented across multiple facts. When this happens, the compiler merges these *Type Fragments* into a larger type, which we call a *Fragmented Type*. You can think of this feature as similar to partial classes from C# or declaration merging from TypeScript, but with a unique set of rules.
+The instantiation of a type can be fragmented across multiple statements. When this happens, the compiler merges these *Type Fragments* into a larger type, which we call a *Fragmented Type*. You can think of this feature as similar to partial classes from C# or declaration merging from TypeScript, but with a unique set of rules.
 
 ```
 String
@@ -387,7 +387,7 @@ MyRecord : Record
 
 ## Deeply Nested Types
 
-Astute readers will have inferred the recursive nature of Facts, and therefore, their ability to be nested within each other. For example:
+Astute readers will have inferred the recursive nature of statements, and therefore, their ability to be nested within each other. For example:
 
 ```
 Type
