@@ -28,7 +28,7 @@ FooA, FooB : Foo
 Foos : Foo...
 ```
 
-Now, let's assume that we want to attach another fact to `Foo...` plurals, and the type of that fact is another Foo:
+Now, let's assume that we want to attach another statement to `Foo...` plurals, and the type of that statement is another Foo:
 
 ```
 Foo...
@@ -114,13 +114,13 @@ An open proposal to support multi-dimensional plurals is found [here](../Proposa
 
 ### Colons Inside Regular Expressions Must Be Escaped
 
-Colons inside regular expressions must be escaped, otherwise, this colon will be recognized as the has-a / is-a separator for the the fact:
+Colons inside regular expressions must be escaped, otherwise, this colon will be recognized as the has-a / is-a separator for the the statement:
 
 ```
 /regular\:expression/ : Thing
 ```
 
-More formally, the actual parsing rule is that the *first non-escaped colon character acts as the fact separator*.
+More formally, the actual parsing rule is that the *first non-escaped colon character acts as the statement separator (called the "Joint")*.
 
 
 
@@ -135,7 +135,7 @@ More formally, the actual parsing rule is that the *first non-escaped colon char
 
 ### Regular Expressions Match Types Exactly As Stated
 
-A regular expression only matches the exact types stated in it's is-a side of the Fact, and nothing further. For example:
+A regular expression only matches the exact types stated in it's is-a side of the statement, and nothing further. For example:
 
 ```
 String
@@ -156,7 +156,7 @@ Remember that the comma operator is an AND operation. `String, Number` means Str
 
 ### Regular Expressions Match Everything After the : 
 
-Regular expressions always need to match the entire is-a side of a fact after being trimmed. Therefore, the `^` and `$` markers within a regular expression don't have any special meaning (because they're implied), and so matching them directly doesn't require them to be escaped. This also means that regular expressions can't match across multiple lines.
+Regular expressions always need to match the entire is-a side of a statement after being trimmed. Therefore, the `^` and `$` markers within a regular expression don't have any special meaning (because they're implied), and so matching them directly doesn't require them to be escaped. This also means that regular expressions can't match across multiple lines.
 
 
 
@@ -180,7 +180,7 @@ LeadDeveloper : Developer
 	Salary : 100000
 ```
 
-Regular expressions are special in that they **don't create new types**. They only provide new ways of refer to a existing types. From a type-compliance point of view, the salary "overrides" from the example above are all the same as saying  `Salary : Number`. For this reason, content matched by regular expressions on the *is-a* side of a fact function more like default values than explicit type constraints. To clarify, without this language rule, if is-a side content matched by a regular expression was considered a subtype, then the `Salary` of any type extending `Developer` would need to be exactly `50000`, which would be undesirable in most cases.
+Regular expressions are special in that they **don't create new types**. They only provide new ways of refer to a existing types. From a type-compliance point of view, the salary "overrides" from the example above are all the same as saying  `Salary : Number`. For this reason, content matched by regular expressions on the *is-a* side of a statement function more like default values than explicit type constraints. To clarify, without this language rule, if is-a side content matched by a regular expression was considered a subtype, then the `Salary` of any type extending `Developer` would need to be exactly `50000`, which would be undesirable in most cases.
 
 
 
@@ -190,7 +190,7 @@ Regular expressions are special in that they **don't create new types**. They on
 
 ### Polymorphic Type Resolution
 
-The Truth core only has a very loose notion of encapsulation. When an external Truth file is imported into a document, theoretically all the terms defined in the external file become available to the importing document (subject to the scoping rules). If Truth were to simply copy the standard scoping rules from languages such as JavaScript, this could cause undesirable redeclaration of types, essentially rendering some of the imported facts inaccessible. Take for example, the following Truth file that declares information about hotels:
+The Truth core only has a very loose notion of encapsulation. When an external Truth file is imported into a document, theoretically all the terms defined in the external file become available to the importing document (subject to the scoping rules). If Truth were to simply copy the standard scoping rules from languages such as JavaScript, this could cause undesirable redeclaration of types, essentially rendering some of the imported statements inaccessible. Take for example, the following Truth file that declares information about hotels:
 
 ```
 // -- Hotel.truth --
@@ -269,7 +269,7 @@ Rabbit : Animal
 
 ### Multiple Inheritance Can't Create Naming Conflicts
 
-In most programming languages that support it, multiple inheritance typically has the unfortunate side effect of causing naming conflicts. This occurs when type A inherits from types B and C, but both B and C have members named D. This doesn't occur in Truth, because types that extend from multiple sources are given the union of the facts owned by each source. For example:
+In most programming languages that support it, multiple inheritance typically has the unfortunate side effect of causing naming conflicts. This occurs when type A inherits from types B and C, but both B and C have members named D. This doesn't occur in Truth, because types that extend from multiple sources are given the union of the statements owned by each source. For example:
 
 ```
 A
@@ -281,7 +281,7 @@ ClassA
 ClassB
 	Value : B
 
-// ClassAB has an implicit fact called Value which is of type A, B
+// ClassAB has an implicit statement called Value which is of type A, B
 ClassAB : ClassA, ClassB
 
 ```
@@ -297,15 +297,15 @@ ClassA
 ClassB
 	Value : A
 
-// ClassAB has an implicit fact called Value which is of type A
+// ClassAB has an implicit statement called Value which is of type A
 ClassAB : ClassA, ClassB
 ```
 
 
 
-### Facts Can Be Recursive
+### Statements Can Be Recursive
 
-Although occasionally undesirable, it's possible to create a recursive Fact structure in Truth:
+Although occasionally undesirable, it's possible to create a recursive statement structure in Truth:
 
 ```
 Number
@@ -347,7 +347,7 @@ Animal
 Rabbit : Animal
 ```
 
-In this case, the compiler looks for a file in the same folder as the local file, and includes it's facts. These are treated as if they were declared on a higher level scope, so declaration merging doesn't occur. For example:
+In this case, the compiler looks for a file in the same folder as the local file, and includes it's statements. These are treated as if they were declared on a higher level scope, so declaration merging doesn't occur. For example:
 
 ```
 -- File1.truth --
