@@ -567,21 +567,3 @@ There are some additional rules around this syntax to avoid ambiguities. You can
 
 
 
-## Singularization
-
-Placing the ellipsis operator before an entity causes a previously pluralized entity to *singularize*. Or more formally, to negate the  pluralization of a pluralized type. For example:
-
-```
-Person
-	Friends : Person...
-	BestFriend : ...Friends
-```
-
-This essentially translates to: *Person has Friends and a BestFriend. Its Friends is a set of things that are, or are subtypes of, Person. It's BestFriend is a singular thing that is, or is a subtype of, whatever Friend is.*
-
-*(The above example should make logical sense with some thought. If a person is only able to be friends with Pirates, which is a subtype of Person, it stands to reason that their best friend is also, at the very least, a Pirate.)*
-
-
-
-
-
