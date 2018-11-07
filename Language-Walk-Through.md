@@ -529,8 +529,6 @@ There exists the distinction between the elements *in* an array (typically acces
 
 
 
-Here is me typing 
-
 Truth also has a notion of "Types attached to plurals themselves". These types can be added to an array by moving the ellipsis operator to the has-a side of the term. We call this an *On-Plural* type, as opposed to an (*In-Plural* type). Consider the following code:
 
 ```
